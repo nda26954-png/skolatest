@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK-47 — Istorija, konstrukcija i specifikacije</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --surface: #171c22;
+      --surface-2: #1f2630;
+      --text: #eef2f6;
+      --muted: #9aa6b2;
+      --accent: #d97724;
+      --accent-soft: rgba(217, 119, 36, 0.14);
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(160deg, #1b222c 0%, #0f1216 70%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 20px 40px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #f39c4b;
+      border: 1px solid rgba(217, 119, 36, 0.35);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 720px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 18, 22, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    main {
+      padding: 36px 20px 64px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: #dce3ea;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #f6b273;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      width: 38%;
+    }
+
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--accent);
+      margin-left: 10px;
+      padding-left: 22px;
+      display: grid;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .event {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .event::before {
+      content: "";
+      position: relative;
+      display: block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: -30px;
+      margin-bottom: -12px;
+      border: 2px solid var(--bg);
+    }
+
+    .year {
+      font-weight: 700;
+      color: #f39c4b;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .note {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">Vojno-tehnički pregled</span>
+      <h1>AK-47 (Avtomat Kalašnjikova)</h1>
+      <p class="subtitle">
+        Jedna od najpoznatijih i najrasprostranjenijih jurišnih pušaka na svetu, razvijena u Sovjetskom Savezu krajem 1940-ih godina po projektu Mihaila Kalašnjikova.
+      </p>
+    </div>
+  </header>
+
+  <nav aria-label="Sadržaj stranice">
+    <div class="nav-inner">
+      <a href="#uvod">Uvod</a>
+      <a href="#konstrukcija">Konstrukcija i rad</a>
+      <a href="#specifikacije">Specifikacije</a>
+      <a href="#istorija">Istorija i razvoj</a>
+      <a href="#varijante">Varijante i uticaj</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="uvod">
+      <h2>1. Uvod</h2>
+      <p>
+        Skraćenica <strong>AK-47</strong> označava <em>Avtomat Kalašnjikova obrazca 1947. godine</em>. Puška je projektovana za ispaljivanje metka srednje snage kalibra <strong>7,62 × 39 mm</strong>, čime spaja vatrenu moć automatskog oružja sa dometom i preciznošću pogodnim za pešadijsku borbu na bliskim i srednjim udaljenostima.
+      </p>
+      <p>
+        Glavna prednost sistema Kalašnjikov od samog početka bila je otpornost na teške uslove eksploatacije — blato, prašinu, vlagu i niske temperature — uz relativno jednostavnu obuku i održavanje.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Pouzdano funkcionisanje</h3>
+          <p>Veći zazori između pokretnih delova i masivni gasni klip omogućavaju rad i kada u oružju ima prljavštine ili naslaga.</p>
+        </div>
+        <div class="card">
+          <h3>Jednostavna konstrukcija</h3>
+          <p>Manji broj složenih delova olakšava rasklapanje, čišćenje i masovnu proizvodnju u različitim fabrikama.</p>
+        </div>
+        <div class="card">
+          <h3>Globalna rasprostranjenost</h3>
+          <p>Sa desetinama miliona proizvedenih primeraka svih verzija, porodica AK obeležila je drugu polovinu XX veka i savremenu epohu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="konstrukcija">
+      <h2>2. Konstrukcija i princip rada</h2>
+      <p>
+        AK-47 radi na principu <strong>odvoda barutnih gasova</strong> preko gasnog klipa dugog hoda smeštenog iznad cevi, uz <strong>rotacioni zatvarač</strong>. Kada zrno prođe pored gasnog otvora na cevi, deo barutnih gasova potiskuje klip
